@@ -21,6 +21,12 @@
       --sand: var(--sand-dark-grain), var(--sand-light-grain), var(--sand-mottle);
     }
 
+    /* Never let anything make the page wider than the screen on phones
+       (that makes mobile browsers zoom out and shifts everything) */
+    html {
+      overflow-x: clip;
+    }
+
     body {
       font-family: "Playfair Display", serif;
       font-optical-sizing: auto;
@@ -77,10 +83,7 @@
       visibility: hidden;
       position: fixed;
       z-index: 9999;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0; /* always exactly the visible screen, also on phones */
       background: transparent;
       justify-content: center;
       align-items: center;
@@ -197,12 +200,18 @@
       outline-offset: 3px;
     }
 
+    /* Title: shrinks with narrow screens so it keeps space on both sides
+       (5.4 ≈ the title's width relative to its font size) */
+    #title {
+      padding: 0 1.5rem;
+    }
+
     @media screen and (min-width: 601px) {
-      h1 { font-size: 120px; }
+      h1 { font-size: min(120px, calc((100vw - 3rem) / 5.4)); }
     }
 
     @media screen and (max-width: 600px) {
-      h1 { font-size: 70px; }
+      h1 { font-size: min(70px, calc((100vw - 3rem) / 5.4)); }
       .lightbox-caption { width: 80%; bottom: 20px; }
     }
 
